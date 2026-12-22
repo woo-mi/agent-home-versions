@@ -30,7 +30,7 @@ document.querySelectorAll('nav a').forEach((a,i)=>a.className=i===mode?'on':'')
 q('#num').textContent='DESIGN SKILL  /  0'+(mode+1)
 document.title=q('h1').textContent=mode?'Report system':'Report typography'
 q('.intro').textContent=mode?'Turn evidence into a decision, choose the right change indicator and keep the report and its structure board in sync.':'Pair Lora and Inter to give report titles, findings and supporting numbers a clear reading order.'
-q('#download').href='report-'+(mode?'system':'typography')+'/SKILL.md'
+q('#download').href=URL.createObjectURL(new Blob([skills[mode]],{type:'text/markdown'}))
 q('pre').textContent=skills[mode]
 q('#next').href=mode?'#typography':'#system';q('#next').textContent=mode?'← Report typography':'Report system →'
 q('aside').innerHTML='<b>'+(mode?'Finding indicators':'Desktop type scale')+'</b>'+(mode?marks:roles).map(([a,b,c,color],i)=>'<button class="'+(i===index?'on':'')+'"><strong style="color:'+(color||'inherit')+';font-family:'+(!mode&&i<2?'Lora,Georgia':'Inter,Arial')+'">'+a+'</strong><div>'+b+'<span>'+c+'</span></div></button>').join('')+'<p>'+(mode?'Choose an indicator to see a matching example. Missing data gets a gray dot.':'Select a role to highlight it in the preview. Sizes show font size and line height in pixels.')+'</p>'
